@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regex Visualisation Tool</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <h1>Regex Visualisation Tool</h1>
+        <p class="lead">Build a regular expression, generate the strings it accepts, and check equivalence between two regular expressions.</p>
+      </div>
+      <div class="legend">
+        <span><strong>+</strong> union</span>
+        <span><strong>*</strong> star</span>
+        <span><strong>ε</strong> empty string</span>
+        <span><strong>.</strong> is implicit</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Generate Strings</h2>
+        <p>Enter one regular expression. The tool shows the generated set of strings up to the chosen length.</p>
+      </div>
+
+      <div class="field-block">
+        <label for="generateRegex">Regular expression</label>
+        <input id="generateRegex" type="text" placeholder="e.g. a+(b*c)" autocomplete="off" spellcheck="false" />
+        <div class="inline-palette" data-target="generateRegex">
+          <button type="button" data-insert="a">a</button>
+          <button type="button" data-insert="b">b</button>
+          <button type="button" data-insert="c">c</button>
+          <button type="button" data-insert="ε">ε</button>
+          <button type="button" data-insert="+">+</button>
+          <button type="button" data-insert="*">*</button>
+          <button type="button" data-insert="(">(</button>
+          <button type="button" data-insert=")">)</button>
+          <button type="button" class="ghost" data-action="backspace">⌫</button>
+          <button type="button" class="ghost" data-action="clear">Clear</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="field-mini">
+          <label for="maxLen">Maximum length</label>
+          <input id="maxLen" type="number" min="0" max="10" value="4" />
+        </div>
+        <button type="button" class="primary" id="generateBtn">Generate strings</button>
+      </div>
+
+      <div id="generateOutput" class="output-panel muted-box">Your generated strings will appear here.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Check Equivalence</h2>
+        <p>Enter both regular expressions inside this module and compare them directly.</p>
+      </div>
+
+      <div class="equiv-grid">
+        <div class="field-block">
+          <label for="equivRegex1">Regular expression 1</label>
+          <input id="equivRegex1" type="text" placeholder="e.g. a+b" autocomplete="off" spellcheck="false" />
+          <div class="inline-palette" data-target="equivRegex1">
+            <button type="button" data-insert="a">a</button>
+            <button type="button" data-insert="b">b</button>
+            <button type="button" data-insert="c">c</button>
+            <button type="button" data-insert="ε">ε</button>
+            <button type="button" data-insert="+">+</button>
+            <button type="button" data-insert="*">*</button>
+            <button type="button" data-insert="(">(</button>
+            <button type="button" data-insert=")">)</button>
+            <button type="button" class="ghost" data-action="backspace">⌫</button>
+            <button type="button" class="ghost" data-action="clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label for="equivRegex2">Regular expression 2</label>
+          <input id="equivRegex2" type="text" placeholder="e.g. b+a" autocomplete="off" spellcheck="false" />
+          <div class="inline-palette" data-target="equivRegex2">
+            <button type="button" data-insert="a">a</button>
+            <button type="button" data-insert="b">b</button>
+            <button type="button" data-insert="c">c</button>
+            <button type="button" data-insert="ε">ε</button>
+            <button type="button" data-insert="+">+</button>
+            <button type="button" data-insert="*">*</button>
+            <button type="button" data-insert="(">(</button>
+            <button type="button" data-insert=")">)</button>
+            <button type="button" class="ghost" data-action="backspace">⌫</button>
+            <button type="button" class="ghost" data-action="clear">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="primary" id="equivBtn">Check equivalence</button>
+      <div id="equivOutput" class="output-panel muted-box">Equivalence result will appear here.</div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
