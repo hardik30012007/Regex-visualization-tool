@@ -50,6 +50,7 @@
           <input id="maxLen" type="number" min="0" max="10" value="4" />
         </div>
         <button type="button" class="primary" id="generateBtn">Generate strings</button>
+        <button type="button" class="ghost" id="generateResetBtn" style="display: none;">Reset</button>
       </div>
 
       <div id="generateOutput" class="output-panel muted-box">Your generated strings will appear here.</div>
@@ -97,7 +98,10 @@
         </div>
       </div>
 
-      <button type="button" class="primary" id="equivBtn">Check equivalence</button>
+      <div class="controls-row">
+        <button type="button" class="primary" id="equivBtn">Check equivalence</button>
+        <button type="button" class="ghost" id="equivResetBtn" style="display: none;">Reset</button>
+      </div>
       <div id="equivOutput" class="output-panel muted-box">Equivalence result will appear here.</div>
     </section>
   </main>

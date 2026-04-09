@@ -185,4 +185,32 @@ window.addEventListener('DOMContentLoaded', () => {
   $('equivRegex2').addEventListener('keydown', event => {
     if (event.key === 'Enter') checkEquivalence();
   });
+
+  // Generate module reset
+  document.getElementById('generateResetBtn').addEventListener('click', () => {
+    document.getElementById('generateRegex').value = '';
+    document.getElementById('maxLen').value = '4';
+    document.getElementById('generateOutput').textContent = 'Your generated strings will appear here.';
+    document.getElementById('generateOutput').className = 'output-panel muted-box';
+    document.getElementById('generateResetBtn').style.display = 'none';
+  });
+
+  // Equivalence module reset
+  document.getElementById('equivResetBtn').addEventListener('click', () => {
+    document.getElementById('equivRegex1').value = '';
+    document.getElementById('equivRegex2').value = '';
+    document.getElementById('equivOutput').textContent = 'Equivalence result will appear here.';
+    document.getElementById('equivOutput').className = 'output-panel muted-box';
+    document.getElementById('equivResetBtn').style.display = 'none';
+  });
+
+  // Show generate reset button when Generate btn is clicked
+  document.getElementById('generateBtn').addEventListener('click', () => {
+    document.getElementById('generateResetBtn').style.display = 'inline-block';
+  });
+
+  // Show equiv reset button when Check equivalence btn is clicked
+  document.getElementById('equivBtn').addEventListener('click', () => {
+    document.getElementById('equivResetBtn').style.display = 'inline-block';
+  });
 });
